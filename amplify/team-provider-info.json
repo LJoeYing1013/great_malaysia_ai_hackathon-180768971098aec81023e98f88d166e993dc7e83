@@ -1,0 +1,20 @@
+{
+  "dev": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-faktify-dev-c7aee-authRole",
+      "UnauthRoleArn": "arn:aws:iam::692260005784:role/amplify-faktify-dev-c7aee-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::692260005784:role/amplify-faktify-dev-c7aee-authRole",
+      "Region": "us-east-1",
+      "DeploymentBucketName": "amplify-faktify-dev-c7aee-deployment",
+      "UnauthRoleName": "amplify-faktify-dev-c7aee-unauthRole",
+      "StackName": "amplify-faktify-dev-c7aee",
+      "StackId": "arn:aws:cloudformation:us-east-1:692260005784:stack/amplify-faktify-dev-c7aee/4bbd6540-9632-11f0-867a-0e2d8340ff9d",
+      "AmplifyAppId": "d2bnkzdyz9gxsv"
+    },
+    "categories": {
+      "api": {
+        "faktify": {}
+      }
+    }
+  }
+}

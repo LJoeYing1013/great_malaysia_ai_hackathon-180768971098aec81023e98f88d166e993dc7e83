@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="fake_news_detection_description">Fake News Detection Service - Monitors screen content in the background to detect potential fake news and misinformation</string>
+	<string name="accessibility_service_description">
+			Detects screen text and classifies news as fake or real.
+		</string>
+</resources>

@@ -1,0 +1,38 @@
+# Allow public access (⚠️ only for testing — use Cognito/IAM in production)
+input AMPLIFY { globalAuthRule: AuthRule = { allow: public } }
+
+type NewsItem @model {
+  id: ID!
+  title: String!
+  description: String
+  imageUrl: String
+  likes: Int
+  comments: Int
+  label: Int
+  confidence: Float
+  source: String
+  advice: String
+  sentiment: String
+  summarisation: String
+  timestamp: AWSDateTime
+  isRegulated: Boolean
+
+  # One NewsItem can have many NewsSpreads
+  spreads: [NewsSpread] @hasMany(indexName: "byNewsItem", fields: ["id"])
+}
+
+type NewsSpread @model {
+  id: ID!
+  newsItemId: ID! @index(name: "byNewsItem") # foreign key → NewsItem.id
+  platformShares: AWSJSON # store { "facebook": 100, "twitter": 50 } as JSON
+
+  # One NewsSpread can have many MonthlySpread entries
+  monthlyShares: [MonthlySpread] @hasMany(indexName: "byNewsSpread", fields: ["id"])
+}
+
+type MonthlySpread @model {
+  id: ID!
+  newsSpreadId: ID! @index(name: "byNewsSpread") # foreign key → NewsSpread.id
+  month: AWSDateTime
+  shares: Int
+}
